@@ -129,6 +129,11 @@ def set_option_colors():
         if isinstance(option.cost, (int, float)):
             if active.num + option.cost > 6:
                 option.color = "darkslategray"
+            elif option.action == "Expand":
+                if active.square.tiled and (active.color == active.square.color):
+                    option.color = "blue"
+                else:
+                    option.color = "darkslategray"        
             else:
                 option.color = "blue"
         else:
@@ -313,7 +318,7 @@ class MoveOptions(Hitbox):
         elif dice.side == "right":
             i = right_board.index(dice.square)
             target = left_board[i]
-        if target == square or dice.square == square:
+        if (dice.num == 6 and target == square) or dice.square == square:
             return False
         else:
             return True
