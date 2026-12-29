@@ -242,6 +242,11 @@ class MoveOptions(Hitbox):
             sq_y = target.y
             sq_s = target.s
             self.create_recharge_projection(sq_x, sq_y, sq_s, color, self.cost)
+        elif self.action == "Expand":
+            sq_x = active.square.x
+            sq_y = active.square.y
+            sq_s = active.square.s 
+            self.create_orthagonal_tile_projections(sq_x, sq_y, sq_s, color, active.side)
             
             
     # Dice projections is seperate to make it easier to loop. Also used for diagonals
@@ -278,6 +283,16 @@ class MoveOptions(Hitbox):
         for squa in possible_sq:
             if squa.y == y:
                 return squa
+
+    def create_orthagonal_tile_projections(self, x, y, s, color, side):
+        sq1 = self.find_grid_square_from_cords(x+s, y, side)
+        self.create_tile_projection(x+s, y, s, color, sq1)
+        sq2 = self.find_grid_square_from_cords(x-s, y, side)
+        self.create_tile_projection(x-s, y, s, color, sq2)
+        sq3 = self.find_grid_square_from_cords(x, y+s, side)
+        self.create_tile_projection(x, y+s, s, color, sq3)
+        sq4 = self.find_grid_square_from_cords(x, y-s, side)
+        self.create_tile_projection(x, y-s, s, color, sq4)
 
     # I feel like it will probably be useful in the future to have this as a function even if it is only one line
     def create_tile_projection(self, x, y, s, color, square):
